@@ -46,7 +46,7 @@ export default function StaticPortfolio() {
   const playCtaBulgeStartTimerRef = useRef<number | null>(null)
   const playCtaBulgeTimerRef = useRef<number | null>(null)
   const [playCtaBulging, setPlayCtaBulging] = useState(false)
-  const { education } = personalInfoPortfolio
+  const { education, status, focus, openTo } = personalInfoPortfolio
 
   const triggerPlayCtaBulge = useCallback<MouseEventHandler<HTMLAnchorElement>>((event) => {
     event.preventDefault()
@@ -93,7 +93,7 @@ export default function StaticPortfolio() {
   }, [])
 
   useEffect(() => {
-    document.title = 'Zain Khalil — Software Engineering Co-op'
+    document.title = 'Zain Khalil — Computer Science @ Waterloo'
     return () => {
       if (playCtaBulgeStartTimerRef.current !== null) {
         window.clearTimeout(playCtaBulgeStartTimerRef.current)
@@ -103,7 +103,7 @@ export default function StaticPortfolio() {
         window.clearTimeout(playCtaBulgeTimerRef.current)
         playCtaBulgeTimerRef.current = null
       }
-      document.title = "Zain Khalil — Software Engineering Co-op | Zain's World"
+      document.title = "Zain Khalil — Computer Science @ Waterloo | Zain's World"
     }
   }, [])
 
@@ -124,7 +124,7 @@ export default function StaticPortfolio() {
                     transform: `translateX(${PROFILE_PHOTO_SHIFT_X}px) scale(${PROFILE_PHOTO_SCALE})`,
                   }}
                 />
-                <div className="sp-photo-badge">Winter 2027 co-op</div>
+                <div className="sp-photo-badge">{status.badge}</div>
               </div>
 
               <p className="sp-kicker">Interactive portfolio, remixed for the web</p>
@@ -165,22 +165,28 @@ export default function StaticPortfolio() {
 
               <div className="sp-quick-grid">
                 <article className="sp-quick-card sp-quick-card-wide">
+                  <span className="sp-quick-label">{status.label}</span>
+                  <strong className="sp-quick-value">{status.title}</strong>
+                  <span className="sp-quick-note">{status.detail}</span>
+                  <span className="sp-quick-note">{status.when}</span>
+                </article>
+                <article className="sp-quick-card sp-quick-card-wide">
                   <span className="sp-quick-label">Education</span>
                   <strong className="sp-quick-value">{education.school}</strong>
                   <span className="sp-quick-note">{education.degree}</span>
-                  <span className="sp-quick-note">{education.period} &middot; {education.location}</span>
+                  <span className="sp-quick-note">{education.period} &middot; {education.progress}</span>
                 </article>
                 <article className="sp-quick-card sp-quick-card-wide">
                   <span className="sp-quick-label">Focus</span>
-                  <strong className="sp-quick-value">Backend systems, automation, cloud infrastructure, and security</strong>
+                  <strong className="sp-quick-value">{focus}</strong>
                 </article>
                 <article className="sp-quick-card">
                   <span className="sp-quick-label">Roots</span>
                   <strong className="sp-quick-value">Cairo, Egypt</strong>
                 </article>
                 <article className="sp-quick-card">
-                  <span className="sp-quick-label">Available</span>
-                  <strong className="sp-quick-value">Winter 2027</strong>
+                  <span className="sp-quick-label">Open to</span>
+                  <strong className="sp-quick-value">{openTo}</strong>
                 </article>
               </div>
             </div>
@@ -365,7 +371,7 @@ export default function StaticPortfolio() {
                 <p className="sp-eyebrow">Contact</p>
                 <h2 id="contact-heading" className="sp-section-title">Let&apos;s build something meaningful</h2>
                 <p className="sp-section-copy">
-                  I&apos;m seeking <strong>Winter 2027 co-op</strong> roles in software engineering and cybersecurity, and I&apos;m always happy to talk about backend systems, infrastructure, or ambitious student projects.
+                  I&apos;m always happy to talk about backend systems, data, or ambitious student projects. I&apos;m also starting to look ahead to {openTo} software engineering internships.
                 </p>
               </div>
 

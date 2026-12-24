@@ -17,10 +17,10 @@ export const projects: Project[] = [
   {
     id: 'abdo',
     name: 'Abdo',
-    tagline: 'Egyptian-Arabic household assistant, deployed and in daily use',
+    tagline: 'Egyptian-Arabic household assistant, in daily use',
     description:
-      'A household assistant running entirely through Telegram that handles text, voice notes, live location, calendar management, shopping lists, order tracking, and web search in Egyptian Arabic. Built on a tool-driven architecture — every capability is exposed as an LLM tool, so new features slot in without touching the core request loop. Uses RAG over pgvector for household knowledge, deterministic date handling instead of trusting model arithmetic, and background voice processing so Telegram never retries a slow webhook. Deployed on Railway with 300+ logged interactions.',
-    tech: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Anthropic Claude', 'Cohere', 'ElevenLabs', 'Railway'],
+      'A household assistant for shared calendars, expenses, and shopping, available through Telegram and a React/TypeScript progressive web app. It understands Egyptian Arabic and English, by text or voice, and has handled 500+ live interactions. Both channels share one FastAPI/PostgreSQL backend with 43 Claude tools, a common conversation history, and pgvector memory retrieval. Proactive notifications use database claims so nothing is sent twice across deployments, with web push falling back to Telegram. Covered by 523 backend smoke checks and 25 frontend tests.',
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Anthropic Claude', 'React', 'TypeScript', 'Telegram'],
     github: 'https://github.com/dazainer/abdo',
     demo: null,
     image: null,
@@ -30,10 +30,10 @@ export const projects: Project[] = [
   {
     id: 'specguard',
     name: 'SpecGuard',
-    tagline: 'AI test intelligence platform',
+    tagline: 'AI test evaluation platform',
     description:
-      'A full-stack QA platform that ingests product specifications and runs them through a parse → extract → generate → validate → score pipeline to produce structured functional, edge-case, and negative tests. Every AI output is schema-validated with Pydantic and retried automatically on failure, and coverage is graded by a heuristic scorer across four metrics. Backed by 23 passing pytest validation tests.',
-    tech: ['Python', 'FastAPI', 'React', 'TypeScript', 'OpenAI API', 'Pydantic', 'pytest'],
+      'Measures whether a test suite actually catches bugs. SpecGuard injects code defects with mutmut, then compares native and candidate suites on identical mutant inventories: 20 offline fixture evaluations across 5 synthetic subjects so far. Each run executes in an isolated Docker container with network and filesystem restrictions, resource limits, and timeouts, while SQLite-backed jobs support cancellation and restart recovery. A React/TypeScript UI shows run progress, logs, and where the suites disagree.',
+    tech: ['Python', 'FastAPI', 'React', 'TypeScript', 'Docker', 'SQLite', 'mutmut'],
     github: 'https://github.com/dazainer/specguard',
     demo: null,
     image: null,

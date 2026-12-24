@@ -48,7 +48,7 @@ export const mummyDialogueTree: Record<string, DialogueNode> = {
   'mummy-zain': {
     id: 'mummy-zain',
     speaker: 'mummy',
-    text: "Zain is a Computer Science co-op student at the University of Waterloo who builds backend systems, automation, and cloud infrastructure. He just finished a software engineering internship in Cairo, which is also where he grew up, which is why this whole world looks like it was approved by a very dramatic desert architect. He wants each building to show a different side of his work, and if you ever get turned around, press M for the map instead of pretending you meant to walk in circles.",
+    text: "Zain is a Computer Science co-op student at the University of Waterloo who builds backend systems, data pipelines, and applied AI tools. He has just survived 2A and is off to Statistics Canada in Ottawa for his second co-op term. I warned him about the winters. He grew up in Cairo, which is why this whole world looks like it was approved by a very dramatic desert architect. He wants each building to show a different side of his work, and if you ever get turned around, press M for the map instead of pretending you meant to walk in circles.",
     choices: [
       { label: 'What should I explore first?', nextId: 'player-explore' },
       { label: 'Back', nextId: 'mummy-who' },
@@ -93,7 +93,7 @@ export const mummyDialogueTree: Record<string, DialogueNode> = {
   'mummy-projects': {
     id: 'mummy-projects',
     speaker: 'mummy',
-    text: "Head north to the Projects Lab. He's built some genuinely impressive things in there. SpecGuard is the one I brag about when the torches are listening. If you lose your bearings, press M and the map will point you straight there.",
+    text: "Head north to the Projects Lab. He's built some genuinely impressive things in there. Abdo is the one I brag about when the torches are listening. If you lose your bearings, press M and the map will point you straight there.",
     choices: [
       { label: 'Back', nextId: 'mummy-place' },
     ],
@@ -138,7 +138,7 @@ export const mummyDialogueTree: Record<string, DialogueNode> = {
   'mummy-best-project': {
     id: 'mummy-best-project',
     speaker: 'mummy',
-    text: "Head north to the temple. SpecGuard is his flagship: AI-assisted test generation with a real product instinct behind it. I'm not saying I framed it in my tomb, but I'm considering it.",
+    text: "Head north to the temple. Abdo is his flagship: a household assistant that speaks Egyptian Arabic and gets used every day. Finally, someone in this place I can talk to. SpecGuard is worth a stop too. It plants bugs on purpose to see whether your tests notice.",
     choices: [
       { label: 'Back', nextId: 'mummy-recruiter' },
     ],

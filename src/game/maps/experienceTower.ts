@@ -1,8 +1,9 @@
 /**
- * Experience Tower — 3 gallery floors, each dedicated to one experience.
+ * Experience Tower — 4 gallery floors.
  * Floor 1: Debate & WSC Club (3 paintings)
  * Floor 2: Teachers' Day Speech (3 paintings)
  * Floor 3: OMAM MUN (3 paintings)
+ * Floor 4: Software engineering internships (IdealRatings, Statistics Canada)
  *
  * Each floor has framed photo paintings on the north wall with interaction
  * zones in front. Stairs connect floors; exit door on floor 1.
@@ -71,10 +72,11 @@ export const towerGalleryData: Record<string, FloorGalleryData> = {
     ],
   },
   experienceTower_4: {
-    title: 'IdealRatings — Software Engineering Intern',
+    title: 'Internships',
     titleColor: '#f0913c',
     paintings: [
-      { photo: '/assets/photos/web/idealratings.png', experienceId: 'idealratings', col: 5 },
+      { photo: '/assets/photos/web/idealratings.png', experienceId: 'idealratings', col: 2 },
+      { photo: '/assets/photos/web/statcan-exhibit.png', experienceId: 'statcan', col: 6 },
     ],
   },
 }
@@ -90,6 +92,7 @@ export const towerPaintingOverlayByInteractionId: Record<string, PaintingInterac
   'exp-painting-3b': { photo: '/assets/photos/web/omam3.jpg', experienceId: 'omam-mun' },
   'exp-painting-3c': { photo: '/assets/photos/web/omam4.jpg', experienceId: 'omam-mun' },
   'exp-painting-4a': { photo: '/assets/photos/web/idealratings.png', experienceId: 'idealratings' },
+  'exp-painting-4b': { photo: '/assets/photos/web/statcan-exhibit.png', experienceId: 'statcan' },
 }
 
 // ── Grid builder ────────────────────────────────────────────────────────────
@@ -190,16 +193,18 @@ const floor3Zones: InteractionZoneDef[] = [
   { col: 8, row: 2, id: 'exp-painting-3c', payload: 'omam-mun' },
 ]
 
-// ── Floor 4: IdealRatings (single centred exhibit) ──────────────────────────
+// ── Floor 4: Internships (two exhibits) ─────────────────────────────────────
 
 const floor4Grid = makeGalleryGrid(false, false, true)
 
-// Only one painting on this floor, centred over cols 5-6. Clear the interaction
-// tiles the shared gallery grid stamps for the other two painting slots.
-for (const col of [1, 2, 4, 7, 8]) {
+// Two paintings on this floor, over cols 2-3 and 6-7. Replace the interaction
+// tiles the shared gallery grid stamps for its three painting slots.
+for (const col of [1, 4, 5, 8]) {
   floor4Grid[2][col] = F
 }
-floor4Grid[2][6] = I
+for (const col of [2, 3, 6, 7]) {
+  floor4Grid[2][col] = I
+}
 
 const floor4Doors: DoorDef[] = [
   { col: 9,  row: 8, targetRoom: 'experienceTower_3', spawnX: 10 * T, spawnY: 3 * T + T / 2, spawnDirection: 'down' },
@@ -207,8 +212,10 @@ const floor4Doors: DoorDef[] = [
 ]
 
 const floor4Zones: InteractionZoneDef[] = [
-  { col: 5, row: 2, id: 'exp-painting-4a', payload: 'idealratings' },
-  { col: 6, row: 2, id: 'exp-painting-4a', payload: 'idealratings' },
+  { col: 2, row: 2, id: 'exp-painting-4a', payload: 'idealratings' },
+  { col: 3, row: 2, id: 'exp-painting-4a', payload: 'idealratings' },
+  { col: 6, row: 2, id: 'exp-painting-4b', payload: 'statcan' },
+  { col: 7, row: 2, id: 'exp-painting-4b', payload: 'statcan' },
 ]
 
 // ── Torch factory (gallery lighting — more torches for museum feel) ──────────
@@ -222,11 +229,12 @@ const THREE_PAINTING_TORCHES = [
   { col: 10, row: 6 },   // right wall mid
 ]
 
-// Floor 4 has a single centred painting over cols 5-6, so the north torches
-// flank it instead of sitting in the three-painting gaps.
-const SINGLE_PAINTING_TORCHES = [
-  { col: 3,  row: 1 },   // left of the centred painting
-  { col: 7,  row: 1 },   // right of the centred painting
+// Floor 4 has two paintings over cols 2-3 and 6-7, so its north torches sit
+// around and between those instead of in the three-painting gaps.
+const TWO_PAINTING_TORCHES = [
+  { col: 0,  row: 1 },   // left of painting 1
+  { col: 4,  row: 1 },   // between paintings
+  { col: 8,  row: 1 },   // right of painting 2
   { col: 1,  row: 6 },   // left wall mid
   { col: 10, row: 6 },   // right wall mid
 ]
@@ -302,6 +310,6 @@ export const experienceTower4Room: RoomData = {
   doors: floor4Doors,
   interactionZones: floor4Zones,
   isInterior: true,
-  buildAmbients: () => buildGalleryAmbients(SINGLE_PAINTING_TORCHES),
+  buildAmbients: () => buildGalleryAmbients(TWO_PAINTING_TORCHES),
   spriteDecos: gallerySpriteDecos,
 }

@@ -94,6 +94,15 @@ These notes reflect the live codebase more reliably than some of the original de
 - Optimized web-photo copies now live in `public/assets/photos/web/`.
   - Live portfolio and Experience Tower references should prefer the `web/` copies over the original full-resolution files.
 - `src/components/DialogueBox.tsx` and `src/components/InteractionPrompt.tsx` were both recently scaled up for readability.
+- **Statistics Canada refresh (2026-12-24).** Where this conflicts with the August notes below, this wins.
+  - Current status lives in `status` / `openTo` in `data/personalInfoPortfolio.ts`. When a co-op term
+    starts or ends, also update `bio[0]` there, the matching entry in `data/experience.ts`,
+    `data/personalInfo.ts`, `data/dialogueTree.ts` (`mummy-zain`), and the metadata + JSON-LD in `index.html`.
+  - Experience Tower floor 4 now holds two exhibits: IdealRatings (cols 2-3) and Statistics Canada
+    (cols 6-7). `statcan-exhibit.png` is original pixel art, not the agency's logo.
+  - Social previews use `public/og-image.png`, rendered from `public/og-image.svg`. Re-render it after
+    editing the SVG, because most platforms do not display SVG previews.
+  - Figures for IdealRatings, Abdo and SpecGuard follow the December 2026 résumé.
 - **Winter 2027 co-op content refresh (2026-08-12).** The data-file examples further down this
   document predate it — treat `src/data/*.ts` as the source of truth, not those snippets.
   - `data/experience.ts` gained `kind: 'professional' | 'leadership'` plus the
