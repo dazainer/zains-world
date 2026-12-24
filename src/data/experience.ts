@@ -16,17 +16,28 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
+    id: 'statcan',
+    role: 'Incoming Software Engineering Intern',
+    organization: 'Statistics Canada',
+    period: 'Jan 2027 – Apr 2027',
+    location: 'Ottawa, ON',
+    kind: 'professional',
+    highlights: ['My second Waterloo co-op term, starting January 2027'],
+    photo: '/assets/photos/web/statcan-exhibit.png',
+    floor: 4,
+  },
+  {
     id: 'idealratings',
     role: 'Software Engineering Intern',
     organization: 'IdealRatings',
     period: 'May 2026 – Aug 2026',
-    location: 'Cairo, Egypt',
+    location: 'San Francisco, CA',
     kind: 'professional',
     highlights: [
-      'Built and deployed a Python report-automation tool used by ~30 employees to retrieve and process company reports, upload results to AWS S3, and generate output Excel files; automated ~95% of sources across ~100-company files, reducing workflows from several days to a few hours',
-      'Engineered a modular Python/MySQL market-data pipeline targeting ~5,000 NYSE/Nasdaq securities, integrating exchange and SEC data for prices, shares outstanding, fundamentals, news, and corporate actions with upserts, retries, failure isolation, and 85 automated tests',
-      'Developed and deployed a FastAPI email service using Amazon SES, implementing SHA-256 API-key authentication, MySQL audit logging, HTML/plain-text delivery, attachments, and AWS IAM/Boto3 integration',
-      'Automated application deployment and operations using Linux, Bash, Nginx, systemd, Docker Compose, and GitHub Actions, adding backups, health checks, CI validation, SSH-based deployment, logging, and service verification',
+      'Built a Python report-processing tool used by 30 employees to download company documents, upload them to S3, set access permissions, and populate Excel links; processed 100-company batches in 10–20 minutes, with 95% of cases requiring no manual intervention',
+      'Engineered a Python/MySQL market-data pipeline processing data for roughly 5,000 NYSE/Nasdaq securities, combining exchange and SEC data with database upserts, retries, and failure isolation; validated pipeline behavior with 85 automated tests',
+      'Developed a FastAPI service for company no-reply emails to employees and clients, implementing request validation, MIME attachments, and Boto3/Amazon SES delivery with API-key authentication and MySQL audit logging',
+      'Automated CI checks and SSH-based deployment to AWS Ubuntu using GitHub Actions and Bash; configured Nginx, systemd, and Docker Compose for application hosting, with backups and post-deployment health checks',
     ],
     photo: '/assets/photos/web/idealratings.png',
     floor: 4,

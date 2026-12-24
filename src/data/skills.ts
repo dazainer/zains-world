@@ -24,6 +24,7 @@ export const skills: Skill[] = [
   { name: 'TypeScript',   tier: 'rare',      category: 'language' },
   { name: 'JavaScript',   tier: 'rare',      category: 'language' },
   { name: 'SQL',          tier: 'rare',      category: 'language' },
+  { name: 'C++',          tier: 'rare',      category: 'language' },
   { name: 'C',            tier: 'legendary', category: 'language' },
   { name: 'Racket',       tier: 'common',    category: 'language' },
   { name: 'HTML/CSS',     tier: 'common',    category: 'language' },
@@ -36,7 +37,10 @@ export const skills: Skill[] = [
   { name: 'Express',      tier: 'common',    category: 'backend' },
   { name: 'PostgreSQL',   tier: 'legendary', category: 'backend' },
   { name: 'MySQL',        tier: 'rare',      category: 'backend' },
+  { name: 'SQLite',       tier: 'common',    category: 'backend' },
   { name: 'pgvector',     tier: 'rare',      category: 'backend' },
+  { name: 'pandas',       tier: 'rare',      category: 'backend' },
+  { name: 'NumPy',        tier: 'common',    category: 'backend' },
   { name: 'Pydantic',     tier: 'rare',      category: 'backend' },
   { name: 'OpenPyXL',     tier: 'common',    category: 'backend' },
 
