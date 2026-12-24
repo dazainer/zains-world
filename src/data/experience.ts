@@ -23,7 +23,7 @@ export const experiences: Experience[] = [
     location: 'Ottawa, ON',
     kind: 'professional',
     highlights: ['My second Waterloo co-op term, starting January 2027'],
-    photo: '/assets/photos/web/statcan-exhibit.png',
+    photo: '/assets/photos/web/statcan.png',
     floor: 4,
   },
   {
