@@ -76,7 +76,7 @@ export const towerGalleryData: Record<string, FloorGalleryData> = {
     titleColor: '#f0913c',
     paintings: [
       { photo: '/assets/photos/web/idealratings.png', experienceId: 'idealratings', col: 2 },
-      { photo: '/assets/photos/web/statcan-exhibit.png', experienceId: 'statcan', col: 6 },
+      { photo: '/assets/photos/web/statcan.png', experienceId: 'statcan', col: 6 },
     ],
   },
 }
@@ -92,7 +92,7 @@ export const towerPaintingOverlayByInteractionId: Record<string, PaintingInterac
   'exp-painting-3b': { photo: '/assets/photos/web/omam3.jpg', experienceId: 'omam-mun' },
   'exp-painting-3c': { photo: '/assets/photos/web/omam4.jpg', experienceId: 'omam-mun' },
   'exp-painting-4a': { photo: '/assets/photos/web/idealratings.png', experienceId: 'idealratings' },
-  'exp-painting-4b': { photo: '/assets/photos/web/statcan-exhibit.png', experienceId: 'statcan' },
+  'exp-painting-4b': { photo: '/assets/photos/web/statcan.png', experienceId: 'statcan' },
 }
 
 // ── Grid builder ────────────────────────────────────────────────────────────
