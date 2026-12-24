@@ -99,7 +99,7 @@ These notes reflect the live codebase more reliably than some of the original de
     starts or ends, also update `bio[0]` there, the matching entry in `data/experience.ts`,
     `data/personalInfo.ts`, `data/dialogueTree.ts` (`mummy-zain`), and the metadata + JSON-LD in `index.html`.
   - Experience Tower floor 4 now holds two exhibits: IdealRatings (cols 2-3) and Statistics Canada
-    (cols 6-7). It shows the agency logo (`statcan.png`). The original pixel art is kept, unused, as
+    (cols 6-7). It shows the agency logo, cropped to English only so it fills the frame (`statcan.png`). The original pixel art is kept, unused, as
     `statcan-exhibit.png` in the same folder because Zain may want it back; do not delete it.
   - Social previews use `public/og-image.png`, rendered from `public/og-image.svg`. Re-render it after
     editing the SVG, because most platforms do not display SVG previews.
